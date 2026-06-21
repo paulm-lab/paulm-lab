@@ -55,6 +55,20 @@ nav a:hover{
     color:orange;
 }
 
+.logout-link{
+    background:none;
+    border:none;
+    color:white;
+    font-size:inherit;
+    font-family:inherit;
+    cursor:pointer;
+    padding:0;
+}
+
+.logout-link:hover{
+    color:orange;
+}
+
 /* TABLETTE */
 @media (max-width: 768px){
 

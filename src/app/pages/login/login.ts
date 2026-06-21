@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
+import { Auth } from '../../services/auth';
+
 @Component({
   selector: 'app-login',
   imports: [FormsModule, RouterLink],
@@ -14,9 +16,18 @@ export class Login {
     motDePasse: '',
   };
 
-  constructor(private router: Router) {}
+  erreur = '';
+
+  constructor(private auth: Auth, private router: Router) {}
 
   seConnecter(): void {
-    this.router.navigate(['/dashboard']);
+    const ok = this.auth.seConnecter(this.identifiants.email, this.identifiants.motDePasse);
+
+    if (ok) {
+      this.erreur = '';
+      this.router.navigate(['/dashboard']);
+    } else {
+      this.erreur = 'Email ou mot de passe incorrect.';
+    }
   }
 }

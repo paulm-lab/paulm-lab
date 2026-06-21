@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
+import { Auth } from '../../services/auth';
+
 @Component({
   selector: 'app-profil',
   imports: [FormsModule],
@@ -20,7 +22,7 @@ export class Profil {
     adresse: 'Bruxelles, Belgique',
   };
 
-  constructor(private router: Router) {}
+  constructor(private auth: Auth, private router: Router) {}
 
   get initiales(): string {
     return this.profil.nom
@@ -37,6 +39,7 @@ export class Profil {
   }
 
   deconnexion(): void {
+    this.auth.seDeconnecter();
     this.router.navigate(['/login']);
   }
 }
