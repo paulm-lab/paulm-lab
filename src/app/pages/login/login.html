@@ -1,1 +1,37 @@
-<p>login works!</p>
+<section class="login">
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <h1>Connexion</h1>
+      <p>Accédez à votre espace CFITECH</p>
+    </div>
+
+    <form (ngSubmit)="seConnecter()">
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="identifiants.email"
+               placeholder="Entrez votre email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" name="motDePasse" [(ngModel)]="identifiants.motDePasse"
+               placeholder="Entrez votre mot de passe" required>
+      </div>
+
+      <button type="submit" class="btn-login">
+        Se connecter
+      </button>
+
+    </form>
+
+    <p class="register-link">
+      Pas encore de compte ?
+      <a routerLink="/inscription">Inscrivez-vous</a>
+    </p>
+
+  </div>
+
+</section>
