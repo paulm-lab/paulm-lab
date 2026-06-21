@@ -2,55 +2,69 @@
 
   <div class="profile-card">
 
+    <div class="cover"></div>
+
     <div class="profile-header">
-      <img src="images/avatar.png" alt="Photo de profil">
+      <div class="avatar">{{ initiales }}</div>
       <h1>{{ profil.nom }}</h1>
-      <p>{{ profil.description }}</p>
+      <span class="role">{{ profil.description }}</span>
     </div>
 
     <div class="profile-info">
 
       <div class="info-item">
-        <h3>Email</h3>
-        @if (editMode) {
-          <input type="email" [(ngModel)]="profil.email">
-        } @else {
-          <p>{{ profil.email }}</p>
-        }
+        <div class="info-icon">✉️</div>
+        <div class="info-text">
+          <h3>Email</h3>
+          @if (editMode) {
+            <input type="email" [(ngModel)]="profil.email">
+          } @else {
+            <p>{{ profil.email }}</p>
+          }
+        </div>
       </div>
 
       <div class="info-item">
-        <h3>Téléphone</h3>
-        @if (editMode) {
-          <input type="tel" [(ngModel)]="profil.telephone">
-        } @else {
-          <p>{{ profil.telephone }}</p>
-        }
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <h3>Téléphone</h3>
+          @if (editMode) {
+            <input type="tel" [(ngModel)]="profil.telephone">
+          } @else {
+            <p>{{ profil.telephone }}</p>
+          }
+        </div>
       </div>
 
       <div class="info-item">
-        <h3>Formation</h3>
-        @if (editMode) {
-          <input type="text" [(ngModel)]="profil.formation">
-        } @else {
-          <p>{{ profil.formation }}</p>
-        }
+        <div class="info-icon">🎓</div>
+        <div class="info-text">
+          <h3>Formation</h3>
+          @if (editMode) {
+            <input type="text" [(ngModel)]="profil.formation">
+          } @else {
+            <p>{{ profil.formation }}</p>
+          }
+        </div>
       </div>
 
       <div class="info-item">
-        <h3>Adresse</h3>
-        @if (editMode) {
-          <input type="text" [(ngModel)]="profil.adresse">
-        } @else {
-          <p>{{ profil.adresse }}</p>
-        }
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <h3>Adresse</h3>
+          @if (editMode) {
+            <input type="text" [(ngModel)]="profil.adresse">
+          } @else {
+            <p>{{ profil.adresse }}</p>
+          }
+        </div>
       </div>
 
     </div>
 
     <div class="buttons">
       <button class="btn-edit" (click)="toggleEdit()">
-        {{ editMode ? 'Enregistrer' : 'Modifier le profil' }}
+        {{ editMode ? '💾 Enregistrer' : '✏️ Modifier le profil' }}
       </button>
 
       <button class="btn-logout" (click)="deconnexion()">

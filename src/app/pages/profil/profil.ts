@@ -22,6 +22,16 @@ export class Profil {
 
   constructor(private router: Router) {}
 
+  get initiales(): string {
+    return this.profil.nom
+      .split(' ')
+      .filter((mot) => mot.length > 0)
+      .map((mot) => mot[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+  }
+
   toggleEdit(): void {
     this.editMode = !this.editMode;
   }
