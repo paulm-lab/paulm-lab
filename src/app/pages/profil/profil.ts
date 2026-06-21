@@ -22,7 +22,12 @@ export class Profil {
     adresse: 'Bruxelles, Belgique',
   };
 
-  constructor(private auth: Auth, private router: Router) {}
+  constructor(private auth: Auth, private router: Router) {
+    const email = this.auth.utilisateur();
+    if (email) {
+      this.profil.email = email;
+    }
+  }
 
   get initiales(): string {
     return this.profil.nom
