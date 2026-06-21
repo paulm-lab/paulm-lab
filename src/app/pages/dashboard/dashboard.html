@@ -1,0 +1,72 @@
+<section class="dashboard">
+
+  <div class="dashboard-header">
+    <h1>Tableau de bord</h1>
+    <p>Bienvenue dans votre espace de gestion CFITECH</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>{{ totalInscriptions }}</h2>
+      <p>Étudiants inscrits</p>
+    </div>
+
+    <div class="card">
+      <h2>3</h2>
+      <p>Formations disponibles</p>
+    </div>
+
+    <div class="card">
+      <h2>12</h2>
+      <p>Professeurs</p>
+    </div>
+
+  </div>
+
+  <div class="inscriptions">
+    <h2>Inscriptions récentes</h2>
+
+    @if (etudiants.length > 0) {
+      <table class="inscriptions-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Formation</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (etudiant of etudiants; track etudiant.id) {
+            <tr>
+              <td>{{ etudiant.nom }}</td>
+              <td>{{ etudiant.email }}</td>
+              <td>{{ etudiant.telephone }}</td>
+              <td>{{ etudiant.formation }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="empty">Aucune inscription pour le moment.</p>
+    }
+  </div>
+
+  <div class="dashboard-actions">
+
+    <a routerLink="/inscription" class="btn">
+      Nouvelle inscription
+    </a>
+
+    <a routerLink="/profil" class="btn">
+      Mon profil
+    </a>
+
+    <a routerLink="/" class="btn logout">
+      Déconnexion
+    </a>
+
+  </div>
+
+</section>

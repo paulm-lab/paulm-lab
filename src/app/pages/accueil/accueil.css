@@ -1,0 +1,297 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* HERO */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px;
+    gap:50px;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.subtitle{
+    color:#3b5cff;
+    letter-spacing:3px;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.hero-content h1{
+    font-size:55px;
+    margin-bottom:20px;
+    color:#111;
+}
+
+.description{
+    font-size:20px;
+    color:#555;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.adresse{
+    color:#777;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+}
+
+.buttons button{
+    padding:15px 30px;
+    border:none;
+    background:#0d6efd;
+    color:white;
+    cursor:pointer;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.buttons button:hover{
+    background:#084298;
+}
+
+.hero-image{
+    flex:1;
+}
+
+.hero-image img{
+    width:100%;
+    border-radius:20px;
+    display:block;
+}
+
+/* MISSION */
+
+.mission{
+    background:#f5f5f5;
+    padding:100px 8%;
+}
+
+.title-section{
+    text-align:center;
+    position:relative;
+    margin-bottom:70px;
+}
+
+.circle{
+    width:80px;
+    height:80px;
+    background:#f4b53f;
+    border-radius:50%;
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+}
+
+.title-section h2{
+    position:relative;
+    z-index:2;
+    font-size:65px;
+    font-weight:800;
+    line-height:1.1;
+    color:#111;
+}
+
+.mission-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+}
+
+.left-text p,
+.right-text p{
+    font-size:20px;
+    line-height:1.9;
+    color:#4b5563;
+    margin-bottom:20px;
+}
+
+.highlight{
+    font-weight:bold;
+    color:#111827;
+}
+
+.mission-gallery{
+    margin-top:60px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.mission-gallery img{
+    width:350px;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.mission-gallery img:hover{
+    transform:translateY(-8px);
+}
+
+/* FORMATIONS */
+
+.formations-preview{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.cards{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+/* GALERIE */
+
+.gallery-section{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.gallery{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.gallery img{
+    width:350px;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* STATS */
+
+.stats{
+    background:#92b0cf;
+    color:white;
+    padding:80px 8%;
+
+    display:flex;
+    justify-content:center;
+    gap:100px;
+    text-align:center;
+}
+
+.stat h3{
+    font-size:45px;
+}
+
+.stat p{
+    font-size:18px;
+}
+
+/* RESPONSIVE TABLETTE */
+
+@media (max-width:992px){
+
+    .hero{
+        padding:40px;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .title-section h2{
+        font-size:50px;
+    }
+
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width:768px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:20px;
+    }
+
+    .hero-content h1{
+        font-size:32px;
+    }
+
+    .description{
+        font-size:16px;
+    }
+
+    .buttons{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .buttons button{
+        width:100%;
+    }
+
+    .mission-content{
+        grid-template-columns:1fr;
+    }
+
+    .title-section h2{
+        font-size:38px;
+    }
+
+    .circle{
+        width:60px;
+        height:60px;
+    }
+
+    .mission-gallery img,
+    .gallery img{
+        width:100%;
+        max-width:400px;
+    }
+
+    .stats{
+        flex-direction:column;
+        gap:30px;
+    }
+}
+
+/* PETITS TELEPHONES */
+
+@media (max-width:480px){
+
+    .hero-content h1{
+        font-size:26px;
+    }
+
+    .subtitle{
+        font-size:12px;
+    }
+
+    .title-section h2{
+        font-size:30px;
+    }
+}

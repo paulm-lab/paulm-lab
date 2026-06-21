@@ -1,0 +1,42 @@
+<section class="inscription">
+
+  <div class="container">
+
+    <h1>Formulaire d'inscription</h1>
+    <p>Inscrivez-vous à une de nos formations chez CFITECH.</p>
+
+    <form (ngSubmit)="inscrire()">
+
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" name="nom" [(ngModel)]="etudiant.nom" placeholder="Entrez votre nom complet" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="etudiant.email" placeholder="Entrez votre email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" name="telephone" [(ngModel)]="etudiant.telephone" placeholder="Entrez votre numéro">
+      </div>
+
+      <div class="form-group">
+        <label>Formation choisie</label>
+        <select name="formation" [(ngModel)]="etudiant.formation">
+          <option>Technicien Support PC / Réseaux</option>
+          <option>Développement Web</option>
+          <option>Web Développeur Full Stack</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-inscrire">
+        S'inscrire
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
