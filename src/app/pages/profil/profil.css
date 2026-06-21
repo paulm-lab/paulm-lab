@@ -66,6 +66,20 @@
     color: #555;
 }
 
+.info-item input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #333;
+}
+
+.info-item input:focus {
+    outline: none;
+    border-color: #2f5cff;
+}
+
 .buttons {
     margin-top: 40px;
     display: flex;
