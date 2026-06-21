@@ -1,1 +1,68 @@
-<p>contact works!</p>
+<section class="contact">
+
+  <div class="contact-header">
+    <h1>Contactez-nous</h1>
+    <p>Une question ? Une demande d'information ? Écrivez-nous.</p>
+  </div>
+
+  <div class="contact-content">
+
+    <div class="contact-info">
+      <h2>Nos coordonnées</h2>
+
+      <div class="info-item">
+        <h3>Adresse</h3>
+        <p>Avenue de la Formation 12, Bruxelles, Belgique</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Email</h3>
+        <p>contact@cfitech.be</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Téléphone</h3>
+        <p>+32 2 123 45 67</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Horaires</h3>
+        <p>Lundi - Vendredi : 9h00 - 17h00</p>
+      </div>
+    </div>
+
+    <form class="contact-form" (ngSubmit)="envoyer()">
+
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" name="nom" [(ngModel)]="message.nom"
+               placeholder="Entrez votre nom" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="message.email"
+               placeholder="Entrez votre email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Sujet</label>
+        <input type="text" name="sujet" [(ngModel)]="message.sujet"
+               placeholder="Objet de votre message">
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" name="contenu" [(ngModel)]="message.contenu"
+                  placeholder="Votre message..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-send">
+        Envoyer
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
